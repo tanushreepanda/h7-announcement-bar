@@ -1,0 +1,16 @@
+name = "announcement-bar"
+type = "theme_app_extension"
+description = "Shows an announcement bar on product pages and in theme embeds"
+uid = "bfe23def-0fcd-9f29-ce0d-ed157282f9076ab939c6"
+
+[[extension_points]]
+target = "purchase.product.block.render"
+module = "./blocks/announcement.liquid"
+
+[[extension_points]]
+target = "theme"
+name = "Announcement bar"
+module = "./blocks/embed-banner.liquid"
+
+[extension]
+name = "Announcement bar"

@@ -1,0 +1,54 @@
+{{ 'announcement-bar.css' | asset_url | stylesheet_tag }}
+
+{% if block.settings.enabled %}
+  <div
+    class="app-announcement-bar"
+    data-h7-announcement-block="announcement"
+    style="background-color: {{ block.settings.background_color }}; color: {{ block.settings.text_color }};"
+  >
+    {{ block.settings.title | escape }}
+  </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var announcementBlock = document.querySelector('[data-h7-announcement-block="announcement"]');
+      var embedBlock = document.querySelector('[data-h7-announcement-block="embed-banner"]');
+
+      if (!embedBlock && announcementBlock) {
+        announcementBlock.style.display = 'none';
+      }
+    });
+  </script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "target": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Show announcement bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Announcement title",
+      "default": "Welcome to our store"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#0f766e"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#ffffff"
+    }
+  ]
+}
+{% endschema %}
