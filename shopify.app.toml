@@ -9,6 +9,30 @@ name = "h7-announcement-bar"
 # Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
 scopes = "write_products,write_metaobjects,write_metaobject_definitions"
 
+[app_proxy]
+subpath = "announcement-bar"
+url = "https://example.com/announcement-bar"
+prefix = "apps"
+
+[metaobjects.app.announcement_settings]
+name = "Announcement settings"
+description = "Stores announcement bar settings for the app"
+
+  [metaobjects.app.announcement_settings.access]
+  admin = "merchant_read_write"
+
+  [metaobjects.app.announcement_settings.fields.title]
+  name = "Title"
+  type = "single_line_text_field"
+
+  [metaobjects.app.announcement_settings.fields.background_color]
+  name = "Background color"
+  type = "single_line_text_field"
+
+  [metaobjects.app.announcement_settings.fields.text_color]
+  name = "Text color"
+  type = "single_line_text_field"
+
 [product.metafields.app.demo_info]
 type = "single_line_text_field"
 name = "Demo Source Info"

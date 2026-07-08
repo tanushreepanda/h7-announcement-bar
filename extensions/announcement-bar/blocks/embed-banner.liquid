@@ -4,10 +4,36 @@
   <div
     class="app-announcement-bar"
     data-h7-announcement-block="embed-banner"
-    style="background-color: {{ block.settings.background_color }}; color: {{ block.settings.text_color }};"
   >
-    {{ block.settings.title | escape }}
+    Loading announcement...
   </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var embedBlock = document.querySelector('[data-h7-announcement-block="embed-banner"]');
+      if (!embedBlock) {
+        return;
+      }
+
+      fetch('/apps/announcement-bar')
+        .then(function (response) {
+          return response.json();
+        })
+        .then(function (data) {
+          if (data.backgroundColor) {
+            embedBlock.style.backgroundColor = data.backgroundColor;
+          }
+          if (data.textColor) {
+            embedBlock.style.color = data.textColor;
+          }
+          if (data.title) {
+            embedBlock.textContent = data.title;
+          }
+        })
+        .catch(function () {
+          // Ignore fetch failures.
+        });
+    });
+  </script>
 {% endif %}
 
 {% schema %}
@@ -20,24 +46,6 @@
       "id": "enabled",
       "label": "Show announcement bar",
       "default": true
-    },
-    {
-      "type": "text",
-      "id": "title",
-      "label": "Announcement title",
-      "default": "Welcome to our store"
-    },
-    {
-      "type": "color",
-      "id": "background_color",
-      "label": "Background color",
-      "default": "#0f766e"
-    },
-    {
-      "type": "color",
-      "id": "text_color",
-      "label": "Text color",
-      "default": "#ffffff"
     }
   ]
 }

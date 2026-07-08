@@ -4,9 +4,8 @@
   <div
     class="app-announcement-bar"
     data-h7-announcement-block="announcement"
-    style="background-color: {{ block.settings.background_color }}; color: {{ block.settings.text_color }};"
   >
-    {{ block.settings.title | escape }}
+    Loading announcement...
   </div>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
@@ -16,6 +15,29 @@
       if (!embedBlock && announcementBlock) {
         announcementBlock.style.display = 'none';
       }
+
+      if (!announcementBlock) {
+        return;
+      }
+
+      fetch('/apps/announcement-bar')
+        .then(function (response) {
+          return response.json();
+        })
+        .then(function (data) {
+          if (data.backgroundColor) {
+            announcementBlock.style.backgroundColor = data.backgroundColor;
+          }
+          if (data.textColor) {
+            announcementBlock.style.color = data.textColor;
+          }
+          if (data.title) {
+            announcementBlock.textContent = data.title;
+          }
+        })
+        .catch(function () {
+          // Ignore fetch failures.
+        });
     });
   </script>
 {% endif %}
@@ -30,24 +52,6 @@
       "id": "enabled",
       "label": "Show announcement bar",
       "default": true
-    },
-    {
-      "type": "text",
-      "id": "title",
-      "label": "Announcement title",
-      "default": "Welcome to our store"
-    },
-    {
-      "type": "color",
-      "id": "background_color",
-      "label": "Background color",
-      "default": "#0f766e"
-    },
-    {
-      "type": "color",
-      "id": "text_color",
-      "label": "Text color",
-      "default": "#ffffff"
     }
   ]
 }
