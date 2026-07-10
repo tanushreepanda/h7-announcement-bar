@@ -1,5 +1,22 @@
 {
-  "title": "Welcome to our store",
-  "backgroundColor": "#0f1375",
-  "textColor": "#ffffff"
+  "displayType": "marquee",
+  "backgroundColor": "#0f766e",
+  "textColor": "#ffffff",
+  "items": [
+    {
+      "id": "announcement-1",
+      "text": "Welcome to our store",
+      "url": ""
+    },
+    {
+      "id": "announcement-1783666238328-6ndf23",
+      "text": "☀️ Summer Sale is here! ",
+      "url": ""
+    },
+    {
+      "id": "announcement-1783666243475-83rswd",
+      "text": "Beat the heat with savings! ",
+      "url": ""
+    }
+  ]
 }

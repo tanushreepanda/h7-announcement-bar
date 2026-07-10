@@ -7,15 +7,138 @@
   >
     Loading announcement...
   </div>
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      var announcementBlock = document.querySelector('[data-h7-announcement-block="announcement"]');
-      var embedBlock = document.querySelector('[data-h7-announcement-block="embed-banner"]');
 
-      if (!embedBlock && announcementBlock) {
-        announcementBlock.style.display = 'none';
+  <style>
+    .app-marquee {
+      overflow: hidden;
+      width: 100%;
+      white-space: nowrap;
+    }
+
+    .app-marquee-track {
+      display: inline-flex;
+      width: max-content;
+      will-change: transform;
+    }
+
+    .app-marquee:hover .app-marquee-track {
+      animation-play-state: paused;
+    }
+
+    .app-marquee-set {
+      display: inline-flex;
+      align-items: center;
+      gap: 48px;
+      padding-right: 48px;
+      flex-shrink: 0;
+    }
+
+    .app-announcement-bar-item a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    @keyframes app-marquee-scroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+  </style>
+
+  <script>
+    function h7CreateAnnouncementNode(item) {
+      var container = document.createElement('div');
+      container.className = 'app-announcement-bar-item';
+
+      if (item.url) {
+        var link = document.createElement('a');
+        link.href = item.url;
+        link.textContent = item.text || 'Announcement';
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        container.appendChild(link);
+      } else {
+        container.textContent = item.text || 'Announcement';
       }
 
+      return container;
+    }
+
+    function h7RenderCssMarquee(data, container) {
+      var wrapper = document.createElement('div');
+      wrapper.className = 'app-marquee';
+
+      var track = document.createElement('div');
+      track.className = 'app-marquee-track';
+
+      // If there are only 2-3 announcements, a single "set" of items is
+      // short - so scrolling exactly one set-width happens quickly and
+      // repeatedly, which reads as "restarting" every couple of seconds
+      // even though it's technically seamless. Fix: pad the underlying
+      // item list itself (repeat the real announcements) so a "unit" is
+      // always reasonably long, keeping the loop period comfortable
+      // regardless of how few announcements are configured.
+      var MIN_ITEMS_PER_UNIT = 8;
+      var items = data.items;
+      var unitItems = [];
+      while (unitItems.length < MIN_ITEMS_PER_UNIT) {
+        unitItems = unitItems.concat(items);
+      }
+
+      function buildSet(list) {
+        var set = document.createElement('div');
+        set.className = 'app-marquee-set';
+        list.forEach(function (item) {
+          set.appendChild(h7CreateAnnouncementNode(item));
+        });
+        return set;
+      }
+
+      // Exactly two identical halves. When the track scrolls exactly 50%
+      // of its own width, the second half lines up pixel-for-pixel with
+      // where the first half started - so the loop point is invisible,
+      // with no need to measure rendered widths in JS.
+      track.appendChild(buildSet(unitItems));
+      track.appendChild(buildSet(unitItems));
+
+      var secondsPerItem = 4; // raise to slow down, lower to speed up
+      var duration = unitItems.length * secondsPerItem;
+      track.style.animation = 'app-marquee-scroll ' + duration + 's linear infinite';
+
+      wrapper.appendChild(track);
+      container.appendChild(wrapper);
+    }
+
+    function h7RenderFadeSlider(data, container) {
+      var slider = document.createElement('div');
+      slider.className = 'app-announcement-slider';
+
+      var track = document.createElement('div');
+      track.className = 'slider-track';
+
+      data.items.forEach(function (item) {
+        var slide = document.createElement('div');
+        slide.className = 'slider-slide';
+        slide.appendChild(h7CreateAnnouncementNode(item));
+        track.appendChild(slide);
+      });
+
+      slider.appendChild(track);
+      container.appendChild(slider);
+
+      var currentIndex = 0;
+      function showSlide(index) {
+        track.style.transform = 'translateX(-' + index * 100 + '%)';
+      }
+
+      showSlide(0);
+      setInterval(function () {
+        currentIndex = (currentIndex + 1) % data.items.length;
+        showSlide(currentIndex);
+      }, 4000);
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var announcementBlock = document.querySelector('[data-h7-announcement-block="announcement"]');
       if (!announcementBlock) {
         return;
       }
@@ -25,18 +148,29 @@
           return response.json();
         })
         .then(function (data) {
+          if (!data || !Array.isArray(data.items) || data.items.length === 0) {
+            announcementBlock.textContent = 'No announcements available.';
+            return;
+          }
+
           if (data.backgroundColor) {
             announcementBlock.style.backgroundColor = data.backgroundColor;
           }
+
           if (data.textColor) {
             announcementBlock.style.color = data.textColor;
           }
-          if (data.title) {
-            announcementBlock.textContent = data.title;
+
+          announcementBlock.innerHTML = '';
+
+          if (data.displayType === 'slider') {
+            h7RenderFadeSlider(data, announcementBlock);
+          } else {
+            h7RenderCssMarquee(data, announcementBlock);
           }
         })
         .catch(function () {
-          // Ignore fetch failures.
+          announcementBlock.textContent = 'Unable to load announcement.';
         });
     });
   </script>

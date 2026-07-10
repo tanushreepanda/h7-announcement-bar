@@ -1,6 +1,93 @@
 .app-announcement-bar {
   padding: 12px 16px;
-  text-align: center;
-  font-weight: 600;
   width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.app-announcement-bar-inner {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  white-space: nowrap;
+}
+
+.app-announcement-bar-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  font-weight: 600;
+}
+
+.app-announcement-bar-item a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.app-announcement-bar-marquee {
+  overflow: hidden;
+  width: 100%;
+}
+
+.app-announcement-splide {
+  width: 100%;
+}
+
+.app-announcement-splide .splide__track {
+  overflow: hidden;
+}
+
+.app-announcement-splide .splide__list {
+  display: flex;
+  align-items: center;
+}
+
+.app-announcement-splide .splide__slide {
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+}
+
+.marquee-track {
+  display: flex;
+  gap: 48px;
+  align-items: center;
+  min-width: max-content;
+  animation: marquee 16s linear infinite;
+}
+
+.marquee-item {
+  flex: 0 0 auto;
+}
+
+.app-announcement-bar-marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.app-announcement-slider {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.slider-track {
+  display: flex;
+  transition: transform 0.6s ease;
+}
+
+.slider-slide {
+  flex: 0 0 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }

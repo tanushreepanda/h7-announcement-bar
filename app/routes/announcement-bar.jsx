@@ -5,16 +5,34 @@ import { fileURLToPath } from "url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SETTINGS_FILE_PATH = path.join(__dirname, "../data/announcement-settings.json");
 
+const DEFAULT_SETTINGS = {
+  displayType: "marquee",
+  backgroundColor: "#0f766e",
+  textColor: "#ffffff",
+  items: [
+    {
+      id: "announcement-1",
+      text: "Welcome to our store",
+      url: "",
+    },
+  ],
+};
+
 async function readSettings() {
   try {
     const fileContents = await fs.readFile(SETTINGS_FILE_PATH, "utf8");
-    return JSON.parse(fileContents);
-  } catch {
+    const settings = JSON.parse(fileContents);
+
     return {
-      title: "Welcome to our store",
-      backgroundColor: "#0f766e",
-      textColor: "#ffffff",
+      displayType: settings.displayType || DEFAULT_SETTINGS.displayType,
+      backgroundColor: settings.backgroundColor || DEFAULT_SETTINGS.backgroundColor,
+      textColor: settings.textColor || DEFAULT_SETTINGS.textColor,
+      items: Array.isArray(settings.items) && settings.items.length > 0
+        ? settings.items
+        : DEFAULT_SETTINGS.items,
     };
+  } catch {
+    return DEFAULT_SETTINGS;
   }
 }
 
