@@ -143,35 +143,63 @@
         return;
       }
 
-      fetch('/apps/announcement-bar')
-        .then(function (response) {
-          return response.json();
-        })
-        .then(function (data) {
-          if (!data || !Array.isArray(data.items) || data.items.length === 0) {
-            announcementBlock.textContent = 'No announcements available.';
+      function renderFromData(data) {
+        if (!data || !Array.isArray(data.items) || data.items.length === 0) {
+          announcementBlock.textContent = 'No announcements available.';
+          return;
+        }
+
+        if (data.backgroundColor) {
+          announcementBlock.style.backgroundColor = data.backgroundColor;
+        }
+
+        if (data.textColor) {
+          announcementBlock.style.color = data.textColor;
+        }
+
+        announcementBlock.innerHTML = '';
+
+        if (data.displayType === 'slider') {
+          h7RenderFadeSlider(data, announcementBlock);
+        } else {
+          h7RenderCssMarquee(data, announcementBlock);
+        }
+      }
+
+      function proceedFetch() {
+        var path = window.location.pathname || '/';
+        var templateName = {{ template.name | json }};
+        var templateSuffix = {{ template.suffix | json }};
+        var url = '/apps/announcement-bar?path=' + encodeURIComponent(path)
+          + '&template=' + encodeURIComponent(templateName || '')
+          + '&suffix=' + encodeURIComponent(templateSuffix || '');
+        fetch(url)
+          .then(function (response) { return response.json(); })
+          .then(function (data) { renderFromData(data); })
+          .catch(function () { announcementBlock.textContent = 'Unable to load announcement.'; });
+      }
+
+      // Wait briefly for the embed flag; then fetch from dashboard-filtered endpoint.
+      var maxWait = 1000; // ms
+      var interval = 50; // ms
+      var waited = 0;
+
+      if (window.h7AnnouncementAppEmbedEnabled === true) {
+        proceedFetch();
+      } else {
+        var timer = setInterval(function () {
+          if (window.h7AnnouncementAppEmbedEnabled === true) {
+            clearInterval(timer);
+            proceedFetch();
             return;
           }
-
-          if (data.backgroundColor) {
-            announcementBlock.style.backgroundColor = data.backgroundColor;
+          waited += interval;
+          if (waited >= maxWait) {
+            clearInterval(timer);
+            announcementBlock.style.display = 'none';
           }
-
-          if (data.textColor) {
-            announcementBlock.style.color = data.textColor;
-          }
-
-          announcementBlock.innerHTML = '';
-
-          if (data.displayType === 'slider') {
-            h7RenderFadeSlider(data, announcementBlock);
-          } else {
-            h7RenderCssMarquee(data, announcementBlock);
-          }
-        })
-        .catch(function () {
-          announcementBlock.textContent = 'Unable to load announcement.';
-        });
+        }, interval);
+      }
     });
   </script>
 {% endif %}

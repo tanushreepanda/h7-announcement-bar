@@ -4,19 +4,73 @@
   "textColor": "#ffffff",
   "items": [
     {
-      "id": "announcement-1",
-      "text": "Welcome to our store",
+      "id": "announcement-1783974238466-9onves",
+      "text": "template 1",
       "url": ""
     },
     {
-      "id": "announcement-1783666238328-6ndf23",
-      "text": "☀️ Summer Sale is here! ",
+      "id": "announcement-1783974267496-mvh3x5",
+      "text": "template 2",
       "url": ""
+    }
+  ],
+  "groups": [
+    {
+      "id": "announcement-1783974043631-5fihk0",
+      "template": "product",
+      "displayType": "marquee",
+      "backgroundColor": "#0f766e",
+      "textColor": "#ffffff",
+      "items": [
+        {
+          "id": "announcement-1",
+          "text": "50% off",
+          "url": ""
+        },
+        {
+          "id": "announcement-1783666238328-6ndf23",
+          "text": "75% off",
+          "url": ""
+        }
+      ]
     },
     {
-      "id": "announcement-1783666243475-83rswd",
-      "text": "Beat the heat with savings! ",
-      "url": ""
+      "id": "announcement-1783974056816-ufm3st",
+      "template": "home",
+      "displayType": "marquee",
+      "backgroundColor": "#0f766e",
+      "textColor": "#ffffff",
+      "items": [
+        {
+          "id": "announcement-1783974056816-iuy27s",
+          "text": "Welcome to our store",
+          "url": ""
+        },
+        {
+          "id": "announcement-1783974098229-8dvf8u",
+          "text": "Summer sale ",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "announcement-1783974238466-p4w4tu",
+      "template": "p1",
+      "displayType": "marquee",
+      "backgroundColor": "#0f766e",
+      "textColor": "#ffffff",
+      "items": [
+        {
+          "id": "announcement-1783974238466-9onves",
+          "text": "template 1",
+          "url": ""
+        },
+        {
+          "id": "announcement-1783974267496-mvh3x5",
+          "text": "template 2",
+          "url": ""
+        }
+      ]
     }
   ]
 }
